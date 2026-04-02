@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test</title>
+</head>
+<body>
+    <form id="testForm">
+        Name: <input type="text" id="name" required><br>
+        Email: <input type="email" id="email" required><br>
+        Phone: <input type="text" id="phone" required><br>
+        Message: <textarea id="message" required></textarea><br>
+        <button type="submit">Submit</button>
+    </form>
+    <div id="result"></div>
+
+    <script>
+    document.getElementById('testForm').onsubmit = async function(e) {
+        e.preventDefault();
+        const data = {
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            phone: document.getElementById('phone').value,
+            message: document.getElementById('message').value
+        };
+        const res = await fetch('http://localhost/contact%20website/api/submit.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        document.getElementById('result').innerHTML = JSON.stringify(result);
+    };
+    </script>
+</body>
+</html>
